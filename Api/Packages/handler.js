@@ -665,28 +665,13 @@ module.exports.sendSMSTigo = async event => {
         `NOW EXPRESS su paquete con tracking ${params.data.tracking} a pasado a TICKET, por lo que le solicitamos se comunique a nuestro call center 2376-4699 / 5803-2545.`,
       ]
     } else {
-      switch (params.data.client_id.charAt(0)) {
-        case 'P':
-          messages = [
-            params.warehouse
-              ? `NOW EXPRESS, recibimos en MIAMI tu paquete. Tracking: ${params.data.tracking}. Para consultas bit.ly/3JDt0gl`
-              : `NOW EXPRESS, Tu paquete esta en Guatemala. Tracking: ${params.data.tracking}, Total: ${total} . Coordina tu entrega aquí: bit.ly/3JDt0gl`,
+      // los casos P, T y otros eran idénticos
+      messages = params.warehouse
+        ? [`NOW EXPRESS, recibimos en MIAMI tu paquete. Tracking: ${params.data.tracking}. Para consultas bit.ly/3JDt0gl`]
+        : [
+            `NOW EXPRESS, Tu paquete esta en Guatemala. Tracking: ${params.data.tracking}, Total: ${total} . Coordina tu entrega aquí: bit.ly/3JDt0gl`,
+            'O recoge tus paquetes en Now Express z10. Lun a vie 8am-5pm, sáb 8am-12pm. ¡En diciembre también abrimos domingos de 8am-12pm!',
           ]
-          break
-        case 'T':
-          messages = [
-            params.warehouse
-              ? `NOW EXPRESS, recibimos en MIAMI tu paquete. Tracking: ${params.data.tracking}. Para consultas bit.ly/3JDt0gl`
-              : `NOW EXPRESS, Tu paquete esta en Guatemala. Tracking: ${params.data.tracking}, Total: ${total} . Coordina tu entrega aquí: bit.ly/3JDt0gl`,
-          ]
-          break
-        default:
-          messages = [
-            params.warehouse
-              ? `NOW EXPRESS, recibimos en MIAMI tu paquete. Tracking: ${params.data.tracking}. Para consultas bit.ly/3JDt0gl`
-              : `NOW EXPRESS, Tu paquete esta en Guatemala. Tracking: ${params.data.tracking}, Total: ${total} . Coordina tu entrega aquí: bit.ly/3JDt0gl`,
-          ]
-      }
     }
 
     if (params.data.status !== 'Fuerza Tarea') {
