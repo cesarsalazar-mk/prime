@@ -80,3 +80,4 @@ secrets.json
 nodejs.zip
 package-lock.json
 *.mdc
+scripts/logs/
